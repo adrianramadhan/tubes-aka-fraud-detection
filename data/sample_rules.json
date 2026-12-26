@@ -1,0 +1,28 @@
+{
+  "rule_tree": {
+    "op": "OR",
+    "left": {
+      "op": "AND",
+      "left": {
+        "predicate": { "attr": "nominal", "op": ">", "value": 20000000 }
+      },
+      "right": {
+        "predicate": { "attr": "negara", "op": "!=", "value": "ID" }
+      }
+    },
+    "right": {
+      "op": "AND",
+      "left": {
+        "predicate": { "attr": "perangkat", "op": "in", "value": ["unknown_device", "emulator"] }
+      },
+      "right": {
+        "predicate": { "attr": "jam_transaksi", "op": "<", "value": 5 }
+      }
+    }
+  },
+  "transactions": [
+    { "nominal": 25000000, "perangkat": "mobile", "negara": "SG", "jam_transaksi": 14 },
+    { "nominal": 500000, "perangkat": "emulator", "negara": "ID", "jam_transaksi": 2 },
+    { "nominal": 150000, "perangkat": "mobile", "negara": "ID", "jam_transaksi": 10 }
+  ]
+}
