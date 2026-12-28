@@ -1,5 +1,7 @@
 import argparse
 import random
+import sys
+import unittest
 
 from config import SEED
 from src.evaluator_iterative import evaluate_iterative
@@ -12,7 +14,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Evaluasi Pohon Aturan Deteksi Fraud: Tree-Walk Rekursif vs Iteratif"
     )
-    parser.add_argument("--mode", choices=["demo", "file"], default="demo")
+    parser.add_argument(
+        "--mode",
+        choices=["demo", "file", "test", "benchmark", "plot"],
+        default="demo",
+    )
     parser.add_argument("--input", default="data/sample_rules.json")
     args = parser.parse_args()
 
@@ -37,6 +43,21 @@ def main() -> None:
                 f"ops(rec={r_rec.basic_ops}, iter={r_iter.basic_ops}) | "
                 f"depth(rec={r_rec.max_depth}, iter={r_iter.max_depth})"
             )
+
+    elif args.mode == "test":
+        suite = unittest.defaultTestLoader.discover("tests")
+        result = unittest.TextTestRunner(verbosity=2).run(suite)
+        sys.exit(0 if result.wasSuccessful() else 1)
+
+    elif args.mode == "benchmark":
+        from scripts.run_benchmark import run_benchmarks
+
+        run_benchmarks()
+
+    elif args.mode == "plot":
+        from scripts.generate_plots import main as plot_main
+
+        plot_main()
 
 
 if __name__ == "__main__":
